@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>时间账本 TimeLedger · 作品说明</title>
+<style>
+  :root {
+    --paper: #f1ede6;
+    --card: #fbf9f5;
+    --line: #e2dbd1;
+    --ink: #3b3630;
+    --ink-2: #6d655a;
+    --ink-3: #9a9184;
+    --clay: #a98467;
+    --slate: #7e93a6;
+    --sage: #7f9179;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(900px 460px at 6% -8%, rgba(169,132,103,.14), transparent 62%),
+      radial-gradient(820px 420px at 98% -4%, rgba(126,147,166,.16), transparent 64%),
+      var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.7;
+    font-variant-numeric: tabular-nums;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 48px 24px 80px; }
+  header.hero { margin-bottom: 34px; }
+  .kicker {
+    font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--clay); font-weight: 600;
+  }
+  h1 { font-size: 34px; margin: 8px 0 10px; letter-spacing: .01em; }
+  .lead { font-size: 16px; color: var(--ink-2); max-width: 720px; }
+  .meta {
+    margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .tag {
+    font-size: 12px; padding: 3px 10px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink-2);
+  }
+  section { margin-top: 40px; }
+  h2 {
+    font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--ink-3); margin: 0 0 14px; font-weight: 600;
+  }
+  .panel {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 22px 24px; box-shadow: 0 2px 4px rgba(59,54,48,.04), 0 14px 30px rgba(59,54,48,.06);
+  }
+  .panel + .panel { margin-top: 12px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px;
+  }
+  .card h3 { margin: 0 0 6px; font-size: 15px; }
+  .card p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+  .num {
+    display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 8px;
+    background: rgba(169,132,103,.16); color: #7c5c42; font-size: 12px; font-weight: 700;
+    margin-right: 8px;
+  }
+  img.shot {
+    width: 100%; display: block; border-radius: 14px; border: 1px solid var(--line);
+    box-shadow: 0 10px 30px rgba(59,54,48,.1); margin-top: 12px;
+  }
+  .cap { font-size: 12px; color: var(--ink-3); margin-top: 8px; }
+  ol.steps { margin: 0; padding-left: 20px; font-size: 14px; color: var(--ink-2); }
+  ol.steps li { margin-bottom: 6px; }
+  ol.steps b { color: var(--ink); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; color: var(--ink-3); font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  .ok { color: var(--sage); font-weight: 600; }
+  code {
+    font-family: "Cascadia Code", ui-monospace, Consolas, monospace; font-size: 12.5px;
+    background: #f3efe7; border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px;
+  }
+  pre {
+    margin: 10px 0 0; padding: 14px 16px; border-radius: 12px; background: #2f2b26; color: #f6f1e8;
+    font-family: "Cascadia Code", ui-monospace, Consolas, monospace; font-size: 12.5px; overflow: auto;
+  }
+  footer { margin-top: 46px; font-size: 12px; color: var(--ink-3); border-top: 1px solid var(--line); padding-top: 16px; }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } h1 { font-size: 26px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <p class="kicker">Hackathon Submission · 2026</p>
+    <h1>时间账本 · TimeLedger</h1>
+    <p class="lead">
+      日程表只记录你<b>计划</b>做什么，时间账本记录你<b>实际</b>完成了什么——包括那段时间里，
+      你和 AI 各自交付了什么。规划、协作、对账、留痕，四件事在一张时间轴上完成。
+    </p>
+    <div class="meta">
+      <span class="tag">Next.js 16 · React 19 · TypeScript</span>
+      <span class="tag">单机可跑</span>
+      <span class="tag">人机分工看板</span>
+      <span class="tag">防篡改流水</span>
+      <span class="tag">MIT</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>01 · 问题</h2>
+    <div class="panel">
+      <p>
+        时间管理工具几乎都停在"计划"：把块拖到 9 点，一天结束，没人知道你 9 点到底干了什么。
+        而现在的工作已经是人机协作——你在写白皮书，AI 在同时改代码——却没有任何工具记录
+        <b>"这段时间里你和 AI 各自交付了什么"</b>。事后补记、美化、删除，又让复盘变成编故事。
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>02 · 四个能力</h2>
+    <div class="cols">
+      <div class="card">
+        <h3><span class="num">1</span>极简模块，拖进时间轴</h3>
+        <p>创作 / 调研 / 阅读 / 协作 / 学习 / 娱乐 / 锻炼 / 休息。模块可改名、可自建；拖入即生成事项，15 分钟吸附，可拖动、可拉伸。</p>
+      </div>
+      <div class="card">
+        <h3><span class="num">2</span>同一块时间，两套分工</h3>
+        <p>块上同时显示「你 · 写白皮书」和「正在调用 · 运行类型检查」。AI 步骤是 <code>排队 → 正在调用 → 完成</code> 的状态机，可从步骤库直接拉取。</p>
+      </div>
+      <div class="card">
+        <h3><span class="num">3</span>到期强制记账</h3>
+        <p>块结束后进入"待记账"，必须写下具体完成了什么、实际投入多少、偏差归因，才能结账。</p>
+      </div>
+      <div class="card">
+        <h3><span class="num">4</span>只读流水 + 一周组件</h3>
+        <p>每条记录 sha256 串联，改一个字就断链；顶部一周组件按分类堆叠 7 天，点哪天切过去编排。</p>
+      </div>
+    </div>
+
+    <img class="shot" src="screenshots/planner.png" alt="日程页：模块库、时间轴、提醒与今日概览" />
+    <p class="cap">日程页：左侧 8 类模块库，中间时间轴（待记账用虚线框标出），右侧提醒 / 今日概览 / 最近流水。</p>
+
+    <img class="shot" src="screenshots/pair.png" alt="人机合作看板：左侧人类分工，右侧 AI 步骤流" />
+    <p class="cap">人机合作页：左边是"你"的分工与产出，右边是 AI 的执行流，第 5 步正在调用 <code>run_tests</code>，步骤可从下方步骤池直接拉取。</p>
+
+    <img class="shot" src="screenshots/records.png" alt="记录页：哈希链流水与校验" />
+    <p class="cap">记录页：每条记录带 <code>prev → hash</code> 指纹；「校验哈希链」逐条重算，「演示：篡改一条」可现场验证断链。</p>
+  </section>
+
+  <section>
+    <h2>03 · 现场验证（3 分钟）</h2>
+    <div class="panel">
+      <ol class="steps">
+        <li>打开页面，点右上角<b>「重置演示数据」</b>——种子会按当前时刻铺好三种状态。</li>
+        <li>看右栏：<b>即将开始 · 还有 5 分钟</b>、<b>待记账 2</b>。</li>
+        <li>点待记账项 → 选"部分完成" → 写一句 → <b>记入账本</b>。</li>
+        <li>进「人机合作」：从步骤池拉一个「生成组件骨架」，点<b>「开始执行」</b>变"正在调用"并自己往下走；切到「记录」页再回来，进度不会乱。</li>
+        <li>进「记录」：<b>校验哈希链</b> → 链完整；<b>演示：篡改一条</b> → 再校验，断在第 1 条。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>04 · 技术亮点</h2>
+    <div class="panel">
+      <table>
+        <tr><th style="width:26%">点</th><th>怎么做的</th></tr>
+        <tr><td>多天账本</td><td><code>{ modules, blocks, records }</code>，块带 <code>date</code> 与当日偏移，周组件、跨天规划、往日欠账共用一份数据。</td></tr>
+        <tr><td>AI 步骤状态机</td><td><code>queued → running → done</code>，前后端共用 <code>lib/steps.ts</code> 的推进逻辑，刷新不丢状态。</td></tr>
+        <tr><td>防篡改流水</td><td>字段顺序固定后序列化，<code>sha256(prevHash + 规范化字段)</code>，改任何字段后续全部失配。</td></tr>
+        <tr><td>原子存储</td><td>临时文件写完后 <code>rename</code> 替换 + 进程内串行锁，避免并发写坏账本。</td></tr>
+        <tr><td>零 UI 框架</td><td>样式全部手写 CSS；字体自托管（OFL 1.1），离线也能保持设计效果。</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>05 · 做到什么程度</h2>
+    <div class="panel">
+      <table>
+        <tr><td>三个页面</td><td class="ok">日程 / 人机合作 / 记录，流程完整可走通</td></tr>
+        <tr><td>人机合作</td><td class="ok">步骤可拉取、可暂停、按时间自己推进，切页回来进度不乱</td></tr>
+        <tr><td>记账与流水</td><td class="ok">到期提醒、强制记账、哈希链校验、一键演示篡改</td></tr>
+        <tr><td>稳定性</td><td class="ok">关键路径有自动化回归，拖拽 / 记账 / 撤销 / 回滚都有覆盖</td></tr>
+      </table>
+      <p class="cap">演示数据随时可重置；所有功能都不依赖网络。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>06 · 怎么体验</h2>
+    <div class="panel">
+      <p>两种方式，任选一种：</p>
+      <ol class="steps">
+        <li><b>在线点开</b>：访问 Demo 链接（见报名表），无需安装。</li>
+        <li><b>在自己电脑上跑</b>：解压作品包，双击 <code>start.cmd</code>，浏览器会自动打开。</li>
+      </ol>
+      <p class="cap">首次启动会自动生成一份"今天已经过了一半"的演示账本；体验前点一次右上角「重置演示数据」。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>07 · 现在还没做的</h2>
+    <div class="panel">
+      <p>
+        这是一版单机单人作品：账本存在本机，不做多端同步，也没有登录；桌面通知依赖浏览器授权。
+        还没有做：块冲突提醒、跨天拖动、周视图编辑、导出周报、多人协作。
+      </p>
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    时间账本 TimeLedger · MIT License · 字体 Chill Round Gothic 采用 SIL Open Font License 1.1
+  </footer>
+</div>
+</body>
+</html>
